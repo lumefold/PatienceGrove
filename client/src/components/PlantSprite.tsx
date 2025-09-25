@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 
 interface PlantSpriteProps {
   type: "oak" | "willow" | "lotus" | "sage";
@@ -8,9 +8,27 @@ interface PlantSpriteProps {
 
 export default function PlantSprite({ type, growthLevel, onClick }: PlantSpriteProps) {
   const growthStage = Math.floor(growthLevel / 10);
+  const [isGrowing, setIsGrowing] = useState(false);
+  const previousGrowthLevelRef = useRef(growthLevel);
   
   const baseOpacity = Math.max(0.3, growthLevel / 100);
   const scale = 0.7 + (growthLevel / 100) * 0.4;
+
+  // Detect growth level changes and trigger growing animation
+  useEffect(() => {
+    if (growthLevel > previousGrowthLevelRef.current) {
+      setIsGrowing(true);
+      const timer = setTimeout(() => {
+        setIsGrowing(false);
+      }, 1500); // Duration matches CSS animation
+      
+      previousGrowthLevelRef.current = growthLevel;
+      
+      return () => clearTimeout(timer);
+    } else {
+      previousGrowthLevelRef.current = growthLevel;
+    }
+  }, [growthLevel]);
   
   const plantSvg = useMemo(() => {
     switch (type) {
@@ -114,7 +132,7 @@ export default function PlantSprite({ type, growthLevel, onClick }: PlantSpriteP
 
   return (
     <div 
-      className={`plant-sprite ${type} plant-growth-stage-${growthStage}`}
+      className={`plant-sprite ${type} plant-growth-stage-${growthStage} ${isGrowing ? 'growing' : ''}`}
       onClick={onClick}
       role="button"
       tabIndex={0}

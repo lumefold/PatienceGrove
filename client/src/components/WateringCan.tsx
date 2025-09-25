@@ -15,15 +15,19 @@ export default function WateringCan() {
     // Play wind chime sound
     playWindChime();
     
-    // Create water droplet animation
+    // Create enhanced water droplet animation with splash effects
     const can = document.querySelector('.watering-can');
     if (can) {
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 12; i++) {
         setTimeout(() => {
           const droplet = document.createElement('div');
           droplet.className = 'water-droplet';
-          droplet.style.left = `${Math.random() * 20 - 10}px`;
+          const randomX = Math.random() * 25 - 12.5;
+          const randomDelay = Math.random() * 0.3;
+          
+          droplet.style.left = `${randomX}px`;
           droplet.style.top = '20px';
+          droplet.style.animationDelay = `${randomDelay}s`;
           
           const container = document.createElement('div');
           container.className = 'water-droplets';
@@ -34,10 +38,23 @@ export default function WateringCan() {
           
           can.appendChild(container);
           
+          // Create splash effect when droplet hits the ground
+          setTimeout(() => {
+            const splash = document.createElement('div');
+            splash.className = 'water-splash';
+            splash.style.left = `${28 + randomX}px`;
+            splash.style.top = '75px';
+            can.appendChild(splash);
+            
+            setTimeout(() => {
+              splash.remove();
+            }, 600);
+          }, 1200 + randomDelay * 1000);
+          
           setTimeout(() => {
             container.remove();
-          }, 1000);
-        }, i * 100);
+          }, 1400);
+        }, i * 80);
       }
     }
     
