@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { usePatienceGrove } from "../lib/stores/usePatienceGrove";
+import { useAudio } from "../lib/stores/useAudio";
 
 export default function WateringCan() {
   const { isWateringCanActive, waterGrove } = usePatienceGrove();
+  const { playWindChime } = useAudio();
   const [isWatering, setIsWatering] = useState(false);
 
   const handleWater = () => {
     if (!isWateringCanActive || isWatering) return;
     
     setIsWatering(true);
+    
+    // Play wind chime sound
+    playWindChime();
     
     // Create water droplet animation
     const can = document.querySelector('.watering-can');

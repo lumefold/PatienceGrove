@@ -441,3 +441,31 @@
 .plant-growth-stage-8 { opacity: 0.95; }
 .plant-growth-stage-9 { opacity: 1; }
 .plant-growth-stage-10 { opacity: 1; transform: scale(1.1); }
+
+.sound-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  color: #5a7c65;
+}
+
+.sound-toggle:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sound-toggle:active {
+  transform: scale(0.95);
+}
