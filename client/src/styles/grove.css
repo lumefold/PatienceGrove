@@ -1,0 +1,443 @@
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #e8f4f8 0%, #d4e9f7 50%, #c9e4c5 100%);
+  font-family: 'Quicksand', sans-serif;
+}
+
+.loading-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #e8f4f8 0%, #d4e9f7 50%, #c9e4c5 100%);
+}
+
+.loading-text {
+  font-size: 1.5rem;
+  color: #5a7c65;
+  font-weight: 500;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.grove-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.grove-scene {
+  width: 100%;
+  height: 70%;
+  position: relative;
+  background: linear-gradient(to bottom, #e8f4f8 0%, #d4e9f7 30%, #c9e4c5 70%, #b8d4a8 100%);
+  overflow: hidden;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, #a8c49a 0%, #8fb084 100%);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+}
+
+.plant-container {
+  position: absolute;
+  bottom: 20%;
+  width: 100%;
+  height: 60%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 5%;
+}
+
+.plant-sprite {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+}
+
+.plant-sprite:hover {
+  transform: scale(1.05);
+}
+
+.plant-sprite.oak {
+  width: 80px;
+  height: 120px;
+}
+
+.plant-sprite.willow {
+  width: 70px;
+  height: 100px;
+}
+
+.plant-sprite.lotus {
+  width: 60px;
+  height: 40px;
+}
+
+.plant-sprite.sage {
+  width: 50px;
+  height: 60px;
+}
+
+.watering-can {
+  position: absolute;
+  bottom: 10%;
+  right: 5%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+}
+
+.watering-can:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.watering-can.inactive {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.7);
+}
+
+.watering-can.watering {
+  animation: waterPour 1.5s ease-out;
+}
+
+@keyframes waterPour {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-15deg) scale(1.1); }
+  70% { transform: rotate(-10deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.patience-meter-container {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.patience-meter-label {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #5a7c65;
+  margin-bottom: 8px;
+}
+
+.patience-meter-bar {
+  width: 100%;
+  height: 12px;
+  background: #e0e7e0;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.patience-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a8c49a 0%, #7fb069 50%, #5a9a5b 100%);
+  border-radius: 6px;
+  transition: width 1s ease;
+  position: relative;
+}
+
+.patience-meter-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.meditation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.meditation-scene {
+  width: 400px;
+  height: 300px;
+  background: linear-gradient(135deg, #a8c49a 0%, #7fb069 100%);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.meditation-lotus {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb3d9 0%, #ff80cc 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lotusGlow 3s infinite;
+}
+
+@keyframes lotusGlow {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 179, 217, 0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 179, 217, 0.6); }
+}
+
+.meditation-timer {
+  font-size: 2rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.meditation-controls {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.meditation-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.meditation-button.start {
+  background: white;
+  color: #5a7c65;
+}
+
+.meditation-button.cancel {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.meditation-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.journal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.journal-popup {
+  width: 90%;
+  max-width: 500px;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.journal-prompt {
+  font-size: 1.2rem;
+  color: #5a7c65;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 2px solid #e0e7e0;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 1rem;
+  font-family: 'Quicksand', sans-serif;
+  resize: vertical;
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.journal-textarea:focus {
+  outline: none;
+  border-color: #7fb069;
+}
+
+.journal-controls {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+.journal-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.journal-button.save {
+  background: #7fb069;
+  color: white;
+}
+
+.journal-button.skip {
+  background: #e0e7e0;
+  color: #5a7c65;
+}
+
+.journal-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.daily-message {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px 25px;
+  border-radius: 25px;
+  font-size: 1rem;
+  color: #5a7c65;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  text-align: center;
+  max-width: 80%;
+}
+
+.water-droplets {
+  position: absolute;
+  pointer-events: none;
+}
+
+.water-droplet {
+  position: absolute;
+  width: 4px;
+  height: 6px;
+  background: #87ceeb;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: dropFall 1s ease-out forwards;
+}
+
+@keyframes dropFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+.environmental-effects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffff80;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #ffff80;
+  animation: firefly 8s infinite ease-in-out;
+}
+
+@keyframes firefly {
+  0%, 100% { opacity: 0.3; transform: translateY(0px) translateX(0px); }
+  25% { opacity: 1; transform: translateY(-20px) translateX(10px); }
+  50% { opacity: 0.6; transform: translateY(-10px) translateX(-15px); }
+  75% { opacity: 0.9; transform: translateY(-30px) translateX(5px); }
+}
+
+.meditation-duration-selector {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.duration-button {
+  padding: 8px 16px;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.duration-button.selected {
+  background: white;
+  color: #5a7c65;
+}
+
+.duration-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.plant-growth-stage-0 { opacity: 0.3; }
+.plant-growth-stage-1 { opacity: 0.4; }
+.plant-growth-stage-2 { opacity: 0.5; }
+.plant-growth-stage-3 { opacity: 0.6; }
+.plant-growth-stage-4 { opacity: 0.7; }
+.plant-growth-stage-5 { opacity: 0.8; }
+.plant-growth-stage-6 { opacity: 0.85; }
+.plant-growth-stage-7 { opacity: 0.9; }
+.plant-growth-stage-8 { opacity: 0.95; }
+.plant-growth-stage-9 { opacity: 1; }
+.plant-growth-stage-10 { opacity: 1; transform: scale(1.1); }
