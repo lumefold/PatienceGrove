@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useGroveData } from "../hooks/useGroveData";
 import { useAudio } from "../lib/stores/useAudio";
 import PlantSprite from "./PlantSprite";
@@ -21,11 +21,58 @@ export default function PatienceGrove() {
   } = useGroveData();
 
   const { initializeAudio, isMuted, toggleMute, playRustle } = useAudio();
+  
+  // Snail trail state
+  const [showSnailTrail, setShowSnailTrail] = useState(false);
+  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const hideSnailTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Initialize audio on component mount
   useEffect(() => {
     initializeAudio();
   }, [initializeAudio]);
+
+  // Set up idle detection - simplified to avoid infinite loops
+  useEffect(() => {
+    const resetIdleTimer = () => {
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+      }
+      
+      setShowSnailTrail(false);
+      
+      idleTimerRef.current = setTimeout(() => {
+        setShowSnailTrail(true);
+        // Hide snail trail after animation completes
+        hideSnailTimerRef.current = setTimeout(() => {
+          setShowSnailTrail(false);
+        }, 8000);
+      }, 10000); // Reduced to 10 seconds for testing
+    };
+    
+    const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+    
+    // Initial timer start
+    resetIdleTimer();
+    
+    // Add event listeners
+    events.forEach(event => {
+      document.addEventListener(event, resetIdleTimer, true);
+    });
+    
+    // Cleanup function
+    return () => {
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+      }
+      if (hideSnailTimerRef.current) {
+        clearTimeout(hideSnailTimerRef.current);
+      }
+      events.forEach(event => {
+        document.removeEventListener(event, resetIdleTimer, true);
+      });
+    };
+  }, []); // Empty deps array
 
   // Environmental effects
   const showFireflies = current_streak >= 30;
@@ -100,17 +147,33 @@ export default function PatienceGrove() {
         {/* Environmental effects */}
         {showFireflies && isNight && (
           <div className="environmental-effects">
-            {Array.from({ length: 5 }, (_, i) => (
-              <div
-                key={i}
-                className="firefly"
-                style={{
-                  left: `${20 + i * 15}%`,
-                  top: `${30 + (i % 3) * 10}%`,
-                  animationDelay: `${i * 0.8}s`,
-                }}
-              />
-            ))}
+            {Array.from({ length: 8 }, (_, i) => {
+              const variant = i % 3;
+              return (
+                <div
+                  key={i}
+                  className={`firefly firefly-${variant}`}
+                  style={{
+                    left: `${10 + (i * 11) + Math.sin(i * 1.5) * 8}%`,
+                    top: `${25 + (i % 4) * 12 + Math.cos(i * 1.2) * 10}%`,
+                    animationDelay: `${i * 0.7 + (i * 0.3)}s`,
+                    animationDuration: variant === 0 ? '8s' : variant === 1 ? '10s' : '9s',
+                  }}
+                />
+              );
+            })}
+          </div>
+        )}
+        
+        {/* Snail trail animation */}
+        {showSnailTrail && (
+          <div className="environmental-effects">
+            <div className="snail-container">
+              <div className="snail">
+                🐌
+              </div>
+              <div className="snail-trail"></div>
+            </div>
           </div>
         )}
         
