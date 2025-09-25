@@ -1,11 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { useGroveData } from "../hooks/useGroveData";
 import { useAudio } from "../lib/stores/useAudio";
+import { useWeather } from "../hooks/useWeather";
 import PlantSprite from "./PlantSprite";
 import WateringCan from "./WateringCan";
 import PatienceMeter from "./PatienceMeter";
 import MeditationScene from "./MeditationScene";
 import JournalPopup from "./JournalPopup";
+import MushroomCircle from "./MushroomCircle";
 
 export default function PatienceGrove() {
   const {
@@ -21,6 +23,7 @@ export default function PatienceGrove() {
   } = useGroveData();
 
   const { initializeAudio, isMuted, toggleMute, playRustle } = useAudio();
+  const { weather, loading: weatherLoading, error: weatherError } = useWeather();
   
   // Snail trail state
   const [showSnailTrail, setShowSnailTrail] = useState(false);
@@ -78,6 +81,15 @@ export default function PatienceGrove() {
   const showFireflies = current_streak >= 30;
   const currentHour = new Date().getHours();
   const isNight = currentHour >= 19 || currentHour <= 6;
+  
+  // Mushroom circle weather event
+  const showMushroomCircle = weather?.isRainy && !weatherLoading && !weatherError;
+  
+  const handleMushroomCollect = () => {
+    playRustle();
+    // Could add bonus growth or patience points here in the future
+    console.log('Collected mystical mushroom essence during rain!');
+  };
 
   return (
     <div className="grove-container">
@@ -176,6 +188,12 @@ export default function PatienceGrove() {
             </div>
           </div>
         )}
+        
+        {/* Mushroom circle weather event */}
+        <MushroomCircle 
+          isVisible={showMushroomCircle} 
+          onCollect={handleMushroomCollect}
+        />
         
         {/* Daily message */}
         {dailyMessage && (

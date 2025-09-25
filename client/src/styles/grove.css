@@ -620,6 +620,250 @@
   transform: scale(0.95);
 }
 
+/* Mushroom Circle Weather Event Styles */
+.mushroom-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: mushroomAppear 2s ease-out forwards;
+}
+
+.mushroom-circle.collected {
+  animation: mushroomCollected 1s ease-out forwards;
+}
+
+@keyframes mushroomAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mushroomCollected {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+}
+
+.rain-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  background: linear-gradient(to bottom, transparent, rgba(173, 216, 230, 0.6), transparent);
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(calc(100vh + 20px));
+    opacity: 0;
+  }
+}
+
+.mushrooms-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mushroom {
+  position: absolute;
+  pointer-events: auto;
+  transform-origin: center bottom;
+  animation: mushroomGlow 3s ease-in-out infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.mushroom:hover {
+  transform: scale(1.1);
+}
+
+.mushroom svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.mushroom-glow {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: mushroomPulse 2s ease-in-out infinite;
+}
+
+.mushroom-red .mushroom-glow {
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.4), transparent);
+}
+
+.mushroom-brown .mushroom-glow {
+  background: radial-gradient(circle, rgba(139, 69, 19, 0.4), transparent);
+}
+
+.mushroom-yellow .mushroom-glow {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+}
+
+@keyframes mushroomGlow {
+  0% {
+    filter: brightness(1) saturate(1);
+  }
+  100% {
+    filter: brightness(1.2) saturate(1.3);
+  }
+}
+
+@keyframes mushroomPulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--glow-intensity, 0.5);
+    transform: scale(1.2);
+  }
+}
+
+.sparkles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: sparkleFloat 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkleFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.5) rotate(360deg);
+  }
+}
+
+.collection-prompt {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.prompt-text {
+  background: rgba(139, 69, 19, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  animation: promptPulse 2s ease-in-out infinite;
+  max-width: 250px;
+}
+
+@keyframes promptPulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.collection-success {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.success-text {
+  background: rgba(34, 139, 34, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  animation: successFade 3s ease-out forwards;
+  max-width: 280px;
+}
+
+@keyframes successFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+  }
+}
+
 .snail-container {
   position: absolute;
   left: -5%;
